@@ -1,34 +1,60 @@
-# RACFormer: Reproducible Automatic Modulation Classification
+# RACFormer: Multi-Scale Fusion and Unseen-SNR Evaluation for Automatic Modulation Classification
 
-This repository accompanies the research manuscript:
+Reproducibility materials accompanying the manuscript by **Masoud Tavakkoli** and **Nabiollah Shiri**, Islamic Azad University, Shiraz Branch, Iran.
 
-**Synthetic-Data-Based Fault Detection and Sensitivity Analysis for an Integrated Metro SCADA Digital Twin Framework**
+## Research scope
 
-> Note: The title above may need to be replaced with the final RACFormer manuscript title before public release. This repository is currently being populated and is not yet a complete, independently reproducible release.
+This project investigates automatic modulation classification (AMC) on RadioML 2016.10a. RACFormer combines parallel multi-scale convolutional feature extraction, Transformer-based sequence modeling, a learnable fusion gate, and an auxiliary SNR-estimation objective. CNN, CNN-LSTM, and scaled-input Transformer baselines are used for comparison.
 
-## Project status
+## Dataset
 
-- [ ] Add model source code and training scripts.
-- [ ] Add configuration files and dependency lockfile.
-- [ ] Verify the ablation study results across the declared random seeds.
-- [ ] Add evaluation scripts and the exact result files reported in the manuscript.
-- [ ] Add dataset provenance and access instructions. The RadioML dataset itself is not included in this repository at this stage.
-- [ ] Add a license after checking code and dataset redistribution rights.
-- [ ] Archive a tagged release and obtain a DOI (e.g., via Zenodo).
-- [ ] Update the manuscript Data Availability statement with the final public repository URL and DOI.
+RadioML 2016.10a contains 220,000 examples across 11 modulation classes and 20 SNR levels from −20 dB to +18 dB in 2-dB increments. Each observation contains 128 complex samples represented by I/Q channels.
 
-## Scope
+**The original RadioML dataset is not redistributed in this repository.** Obtain it from its legitimate source and check the applicable terms before use. Place the source pickle at `dataset/RML2016.10a_dict_optimized.pkl` for dataset preparation. The derived `radioml_2016_prepared.npz` file is also not included.
 
-The project studies deep-learning-based automatic modulation classification (AMC) on the RadioML 2016.10a benchmark. The intended release will include the RACFormer implementation, baseline implementations, training/evaluation procedures, and experiment metadata necessary to reproduce the reported results.
+## Experimental protocols
 
-## Data
+### Conventional split
 
-The benchmark dataset is not redistributed here. Users should obtain RadioML 2016.10a from its legitimate source and follow the applicable terms. Dataset preparation instructions and checksums will be documented once verified.
+The conventional split allocates 700/150/150 observations per class/SNR cell to training, validation, and test, respectively (154,000/33,000/33,000 observations). The conventional model setup uses seed 42, batch size 64, AdamW (learning rate 1e-3, weight decay 1e-4), a maximum of 100 epochs, ReduceLROnPlateau, and early stopping.
 
-## Reproducibility notice
+### Interleaved unseen-SNR evaluation
 
-Do not treat manuscript metrics as independently reproducible from this repository until the code, exact split definitions, configurations, and result artifacts have been added and cross-checked. In particular, the multi-seed ablation summary remains pending verification.
+Training/validation SNRs are −20, −16, −12, −8, −4, 0, 4, 8, 12, and 16 dB. Held-out test SNRs are −18, −14, −10, −6, −2, 2, 6, 10, 14, and 18 dB. The split seed is 2026; training seeds are 7, 21, 42, 77, and 123. The held-out SNR values are excluded from training, validation, checkpoint selection, and hyperparameter selection.
+
+### Ablation
+
+The ablation variants are the full RACFormer, no Transformer, no quality head, no fusion gate, and single-scale convolution. Ablation uses training/validation data only. **The three-seed ablation summary must be rerun and checked against the manuscript table before the repository is treated as a final reproducibility release.**
+
+## Repository layout
+
+- `src/`: model and training implementations.
+- `scripts/`: data preparation and experiment runners.
+- `run_unseen_snr_benchmark.py`: unseen-SNR evaluation runner.
+- `results/paper_tables/`: manuscript tables exported as CSV.
+- `results/figures/`: paper figures.
+- `results/archives/`: archived unseen-SNR experiment outputs.
+
+These paths describe the intended package layout; files will be added in stages. Consult the current repository tree to see which materials have actually been published.
+
+## Environment
+
+The experiment environment recorded for the project was Windows 11, Python 3.15.2, PyTorch 2.14.1+cu130, CUDA 13.0, cuDNN 9.24.0, and an NVIDIA GeForce RTX 3060 Laptop GPU. The NVIDIA driver version and a complete dependency lockfile remain to be recorded; this environment description alone is not a complete installation specification.
+
+## Current release status
+
+The GitHub repository is public. The following release tasks remain before journal submission:
+
+- Add and check the exact source files used for the reported experiments.
+- Re-run the three-seed ablation and verify the manuscript's ablation table.
+- Verify the archived unseen-SNR outputs and dataset split metadata.
+- Confirm redistribution rights for all result artifacts.
+- Select a software license with both authors' approval.
+- Create a versioned release and archive it with Zenodo.
+- Update the manuscript's Data Availability statement with the repository URL and DOI once issued.
+
+No Zenodo DOI has been issued yet. The current GitHub repository URL is https://github.com/masoud687-rgb/RACFormer-AEU.
 
 ## Citation
 
-A citation entry will be added after the manuscript is accepted or a public preprint is available. A persistent archive DOI will be added when the release is deposited.
+A citation file is provided in `CITATION.cff`. Please cite the associated article and the archived software release once the final bibliographic details and DOI are available.
