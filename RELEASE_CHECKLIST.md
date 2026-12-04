@@ -7,7 +7,7 @@
 - [x] Audit the five-seed unseen-SNR archive and recalculate aggregate/per-class/per-SNR metrics.
 - [x] Verify the prepared local NPZ dimensions, split disjointness, coverage, and SNR ranges.
 - [x] Smoke-test all four main model forward shapes, parameter counts, and backward passes.
-- [x] Smoke-test all five ablation variant forward/backward passes.
+- [x] Smoke-test all five ablation variant forward/backward passes.\n- [x] Check that the full ablation model is numerically equivalent to canonical RACFormer.\n- [x] Add an automatic three-seed aggregation and comparison utility for the ablation outputs.
 - [x] Test the synthetic interleaved unseen-SNR splitter.
 - [x] Generate and commit the three manuscript figures to GitHub via CI.
 - [ ] Verify every committed source file against the exact experiment scripts used to generate manuscript results.
