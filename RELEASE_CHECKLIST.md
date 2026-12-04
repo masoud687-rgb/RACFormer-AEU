@@ -6,13 +6,16 @@
 - [x] Publish paper result tables and row-normalized confusion matrices.
 - [x] Audit the five-seed unseen-SNR archive and recalculate aggregate/per-class/per-SNR metrics.
 - [x] Verify the prepared local NPZ dimensions, split disjointness, coverage, and SNR ranges.
-- [x] Smoke-test all four model forward shapes, parameter counts, and a backward pass.
-- [ ] Verify every committed source file against the exact experiment scripts used to generate the manuscript results.
-- [ ] Complete the three-seed ablation rerun (seeds 42, 123, 2026) and verify Table 3.
-- [ ] Add the three figure images and the 97-file per-seed unseen-SNR archive to a permanent public archive.
+- [x] Smoke-test all four main model forward shapes, parameter counts, and backward passes.
+- [x] Smoke-test all five ablation variant forward/backward passes.
+- [x] Test the synthetic interleaved unseen-SNR splitter.
+- [x] Generate and commit the three manuscript figures to GitHub via CI.
+- [ ] Verify every committed source file against the exact experiment scripts used to generate manuscript results.
+- [ ] Complete the three-seed ablation rerun (seeds 42, 123, 2026) and verify the manuscript table.
+- [ ] Add the 97-file per-seed unseen-SNR archive to the permanent Zenodo release archive.
 - [ ] Record the complete package lockfile and NVIDIA driver version.
-- [ ] Confirm redistribution rights for the figures and result archive.
+- [ ] Confirm redistribution rights for the result archive and figures.
 - [ ] Select a software license with both authors' approval.
-- [ ] Create a versioned GitHub release.
-- [ ] Archive the release with Zenodo and obtain a DOI.
+- [ ] Create a versioned GitHub Release.
+- [ ] Archive the release with Zenodo and verify the DOI.
 - [ ] Update the manuscript Data Availability statement with the public URL and DOI.
