@@ -48,6 +48,10 @@ Local prepared-NPZ SHA-256:
 
 The original and prepared dataset files are not included in this public repository. Users must obtain the benchmark data under its applicable terms and run the preparation script.
 
+## Code smoke tests
+
+The four model implementations were checked on synthetic four-example batches. All produced [4,11] class logits; RACFormer produced a finite [4] auxiliary SNR output. Trainable parameter counts matched the manuscript: RACFormer 384,332; CNN 205,963; CNN-LSTM 262,603; scaled Transformer 300,171. A one-batch backward pass completed for each model and each of the five ablation variants. The interleaved split generator was checked against the full prepared NPZ and produced 93,500/16,500/110,000 train/validation/test samples with the expected disjoint SNR levels. GitHub Actions passed source compilation and the model smoke test.
+
 ## Ablation status: not yet independently verified
 
 The manuscript reports three-seed validation results (seeds 42, 123, and 2026): Full RACFormer 60.76 ± 0.10%; no quality head 60.77 ± 0.18%; no fusion gate 60.60 ± 0.18%; single-scale CNN 60.02 ± 0.26%; and no Transformer 59.50 ± 0.51%.
