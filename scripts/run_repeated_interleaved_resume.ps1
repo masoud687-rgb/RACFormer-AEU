@@ -1,5 +1,5 @@
 param(
-    [int[]]$Seeds = @(7, 21, 77, 123),
+    [int[]]$Seeds = @(7, 21, 42, 77, 123),
     [int]$Epochs = 100,
     [int]$BatchSize = 64,
     [int]$Patience = 12,
