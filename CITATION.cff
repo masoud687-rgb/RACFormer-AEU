@@ -7,5 +7,5 @@ authors:
     given-names: Masoud
   - family-names: Shiri
     given-names: Nabiollah
-version: 0.2.0
-date-released: 2026-12-04
+version: 0.1.0-dev
+repository-code: "https://github.com/masoud687-rgb/RACFormer-AEU"
