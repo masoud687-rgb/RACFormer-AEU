@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from racformer_model import RACFormer
+from train_racformer_ablation import RACFormerAblation
 from train_cnn_baseline import CNNBaseline
 from train_cnn_lstm_baseline import CNNLSTMBaseline
 from train_scaled_transformer_baseline import ScaledRadioMLTransformer
@@ -61,7 +62,25 @@ def main() -> None:
 
         print(f"PASS: {name:20s} parameters={parameter_count:,} logits={tuple(logits.shape)}")
 
-    print("All model smoke tests passed.")
+    for variant in ["full", "no_transformer", "no_quality_head", "no_fusion_gate", "single_scale"]:
+        model = RACFormerAblation(num_classes=11, variant=variant)
+        model.train()
+        logits, snr_prediction = model(x)
+        if logits.shape != (4, 11) or snr_prediction.shape != (4,):
+            raise AssertionError(
+                f"Ablation {variant}: invalid output shapes "
+                f"{tuple(logits.shape)}, {tuple(snr_prediction.shape)}"
+            )
+        loss = F.cross_entropy(logits, y) + 0.1 * F.mse_loss(
+            (snr_prediction - 4.0) / 14.0,
+            torch.zeros_like(snr_prediction)
+        )
+        loss.backward()
+        if not torch.isfinite(logits).all() or not torch.isfinite(loss):
+            raise AssertionError(f"Ablation {variant}: non-finite output or loss")
+        print(f"PASS: Ablation variant {variant}")
+
+    print("All model and ablation smoke tests passed.")
 
 
 if __name__ == "__main__":
