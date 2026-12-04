@@ -1,4 +1,5 @@
 numpy
 pandas
 scikit-learn
-# Install CUDA-compatible PyTorch separately from https://pytorch.org/get-started/locally/
+matplotlib
+# Install a CUDA-compatible PyTorch build separately from https://pytorch.org/get-started/locally/
