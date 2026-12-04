@@ -7,11 +7,12 @@ param(
     [string]$Out = ".\results\unseen_snr"
 )
 $ErrorActionPreference = "Continue"
-Set-Location $PSScriptRoot
-$Python = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
-$Benchmark = Join-Path $PSScriptRoot "run_unseen_snr_benchmark.py"
-$DataPath = Join-Path $PSScriptRoot $Data
-$OutPath = Join-Path $PSScriptRoot $Out
+$ProjectRoot = Split-Path -Parent $PSScriptRoot
+Set-Location $ProjectRoot
+$Python = Join-Path $ProjectRoot ".venv\Scripts\python.exe"
+$Benchmark = Join-Path $ProjectRoot "run_unseen_snr_benchmark.py"
+$DataPath = Join-Path $ProjectRoot $Data
+$OutPath = Join-Path $ProjectRoot $Out
 $LogDir = Join-Path $OutPath "logs"
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 if (-not (Test-Path $Python)) { throw "Project virtual-environment Python not found: $Python" }
