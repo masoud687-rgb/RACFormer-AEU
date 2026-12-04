@@ -16,6 +16,7 @@ For all ten model/seed summaries:
 - Held-out test SNR values are -18, -14, -10, -6, -2, 2, 6, 10, 14, and 18 dB.
 - The protocol metadata explicitly records that test SNR was not used for training or model selection.
 - The split seed is 2026.
+- The current split-generation function was rerun on the prepared NPZ; train, validation, and test indices matched the archived arrays exactly for both models across all five seeds.
 
 ## Recalculated five-seed aggregates
 
