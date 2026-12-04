@@ -1,0 +1,3 @@
+model,Accuracy_mean,Accuracy_sd,MacroF1_mean,MacroF1_sd,MacroRecall_mean,MacroRecall_sd,Parameters
+cnn_lstm,62.8256,0.1700,64.6192,0.4248,62.8256,0.1700,262603
+racformer,61.2455,0.1865,63.0145,0.2634,61.2455,0.1865,384332
