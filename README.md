@@ -35,14 +35,14 @@ The ablation variants are full RACFormer, no Transformer, no quality head, no fu
 - `src/train_racformer_ablation.py`: component ablation.
 - `src/train_cnn_baseline.py`, `src/train_cnn_lstm_baseline.py`, and `src/train_scaled_transformer_baseline.py`: comparison baselines.
 - `scripts/prepare_radioml_2016.py`: dataset preparation.
-- `scripts/smoke_test_models.py`: parameter-count, output-shape, and backward-pass checks.
+- `scripts/smoke_test_models.py`: parameter-count, output-shape, and backward-pass checks.\n- `scripts/generate_figures.py`: regenerates the paper figures from the tracked CSV tables.
 - `scripts/run_ablation_three_seeds.ps1`: three-seed ablation runner.
 - `run_unseen_snr_benchmark.py`: unseen-SNR evaluation runner.
 - `scripts/run_repeated_interleaved_resume.ps1`: five-seed benchmark runner.
-- `results/paper_tables/`: paper tables and confusion matrices.
+- `results/paper_tables/`: paper tables and confusion matrices.\n- `.github/workflows/model-smoke-test.yml`: compile, smoke-test, and figure-generation CI.
 - `RESULTS_REPRODUCIBILITY_AUDIT.md`: archive and dataset audit.
 
-The companion reproducibility ZIP also contains the three manuscript figures and the larger 97-file five-seed results archive. These larger binary artifacts have not yet been added to the GitHub file tree; use the companion ZIP or a versioned archive until they are deposited in Zenodo.
+The CI workflow also publishes regenerated figures as a downloadable workflow artifact. The companion reproducibility ZIP contains the three manuscript figures and the larger 97-file five-seed results archive. These larger binary artifacts have not yet been added to the GitHub file tree; use the companion ZIP or a versioned archive until they are deposited in Zenodo.
 
 ## Environment
 
