@@ -1,0 +1,31 @@
+{
+  "title": "RACFormer for Modulation Classification: Multi-Scale Fusion, Ablation, and Unseen-SNR Evaluation",
+  "upload_type": "software",
+  "description": "<p>Reproducibility materials for a research study of automatic modulation classification on RadioML 2016.10a. RACFormer combines multi-scale convolutional feature extraction, Transformer sequence modeling, a learnable local-global fusion gate, and an auxiliary SNR-estimation objective. The repository includes model implementations, CNN/CNN-LSTM/scaled-Transformer baselines, conventional and unseen-SNR experiment runners, ablation code, result tables, and generated figures.</p><p>The original RadioML dataset and the prepared NPZ are not redistributed. Users must obtain the benchmark data from its legitimate source and comply with its applicable terms. The manuscript-reported three-seed ablation values remain pending independent rerun and verification; consult the release checklist and reproducibility audit before relying on those values.</p>",
+  "creators": [
+    {
+      "name": "Tavakkoli, Masoud",
+      "affiliation": "Islamic Azad University, Shiraz Branch, Shiraz, Iran"
+    },
+    {
+      "name": "Shiri, Nabiollah",
+      "affiliation": "Islamic Azad University, Shiraz Branch, Shiraz, Iran"
+    }
+  ],
+  "keywords": [
+    "automatic modulation classification",
+    "RACFormer",
+    "RadioML 2016.10a",
+    "unseen-SNR generalization",
+    "deep learning",
+    "Transformer",
+    "reproducible research"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/masoud687-rgb/RACFormer-AEU",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
