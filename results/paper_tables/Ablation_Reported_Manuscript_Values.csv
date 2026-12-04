@@ -1,0 +1,6 @@
+Variant,Mean_validation_accuracy_percent,Sample_SD_pp,Source_status
+Full RACFormer,60.76,0.10,Reported in manuscript; independent three-seed rerun pending
+No quality head,60.77,0.18,Reported in manuscript; independent three-seed rerun pending
+No fusion gate,60.60,0.18,Reported in manuscript; independent three-seed rerun pending
+Single-scale CNN,60.02,0.26,Reported in manuscript; independent three-seed rerun pending
+No Transformer,59.50,0.51,Reported in manuscript; independent three-seed rerun pending
