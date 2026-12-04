@@ -38,7 +38,7 @@ The ablation variants are full RACFormer, no Transformer, no quality head, no fu
 - `scripts/smoke_test_models.py`: parameter-count, output-shape, and backward-pass checks for the four main models and five ablation variants.
 - `scripts/smoke_test_unseen_snr_split.py`: synthetic test for train/validation/test SNR separation.
 - `scripts/generate_figures.py`: regenerates manuscript figures from the tracked CSV tables.
-- `scripts/run_ablation_three_seeds.ps1`: three-seed ablation runner.
+- `scripts/run_ablation_three_seeds.ps1`: three-seed ablation runner, followed automatically by mean/SD aggregation and comparison with manuscript values.\n- `scripts/aggregate_ablation_results.py`: validates and aggregates all five ablation variants across seeds 42, 123, and 2026.
 - `run_unseen_snr_benchmark.py`: unseen-SNR evaluation runner.
 - `scripts/run_repeated_interleaved_resume.ps1`: five-seed benchmark runner.
 - `results/paper_tables/`: paper tables and confusion matrices.
