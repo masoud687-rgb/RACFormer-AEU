@@ -11,3 +11,6 @@ foreach ($seed in @(42, 123, 2026)) {
     if ($LASTEXITCODE -ne 0) { throw "Ablation run failed for seed $seed" }
 }
 Remove-Item Env:RACFORMER_ABLATION_SEED -ErrorAction SilentlyContinue
+
+& $Python -u ".\scripts\aggregate_ablation_results.py" --seeds 42 123 2026
+if ($LASTEXITCODE -ne 0) { throw "Three-seed aggregation or manuscript comparison failed" }
