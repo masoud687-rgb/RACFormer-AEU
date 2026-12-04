@@ -24,9 +24,11 @@
   "related_identifiers": [
     {
       "identifier": "https://github.com/masoud687-rgb/RACFormer-AEU",
-      "relation": "isSupplementTo",
-      "scheme": "url"
+      "relation": "isVersionOf",
+      "scheme": "url",
+      "resource_type": "software"
     }
   ],
-  "version": "0.1.0-dev"
+  "version": "0.1.0-dev",
+  "access_right": "open"
 }
