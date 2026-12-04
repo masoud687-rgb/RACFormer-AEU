@@ -1,10 +1,10 @@
-# RACFormer: Multi-Scale Fusion and Unseen-SNR Evaluation for Automatic Modulation Classification
+# RACFormer for Modulation Classification: Multi-Scale Fusion, Ablation, and Unseen-SNR Evaluation
 
-Reproducibility materials accompanying the manuscript by **Masoud Tavakkoli** and **Nabiollah Shiri**, Islamic Azad University, Shiraz Branch, Iran.
+Reproducibility materials accompanying the original research manuscript by **Masoud Tavakkoli** and **Nabiollah Shiri**, Islamic Azad University, Shiraz Branch, Iran.
 
 ## Research scope
 
-This project investigates automatic modulation classification (AMC) on RadioML 2016.10a. RACFormer combines parallel multi-scale convolutional feature extraction, Transformer-based sequence modeling, a learnable fusion gate, and an auxiliary SNR-estimation objective. CNN, CNN-LSTM, and scaled-input Transformer baselines are used for comparison.
+This project investigates automatic modulation classification (AMC) on RadioML 2016.10a. RACFormer combines parallel multi-scale convolutional feature extraction, Transformer-based sequence modeling, a learnable local–global fusion gate, and an auxiliary SNR-estimation objective. CNN, CNN-LSTM, and scaled-input Transformer baselines are used for comparison.
 
 ## Dataset
 
@@ -26,35 +26,38 @@ Training/validation SNRs are −20, −16, −12, −8, −4, 0, 4, 8, 12, and 1
 
 The ablation variants are the full RACFormer, no Transformer, no quality head, no fusion gate, and single-scale convolution. Ablation uses training/validation data only. **The three-seed ablation summary must be rerun and checked against the manuscript table before the repository is treated as a final reproducibility release.**
 
-## Repository layout
+## Repository contents
 
-- `src/`: model and training implementations.
-- `scripts/`: data preparation and experiment runners.
-- `run_unseen_snr_benchmark.py`: unseen-SNR evaluation runner.
-- `results/paper_tables/`: manuscript tables exported as CSV.
-- `results/figures/`: paper figures.
-- `results/archives/`: archived unseen-SNR experiment outputs.
+- `src/racformer_model.py`: RACFormer model definition.
+- `src/train_racformer_conventional.py`: conventional RACFormer training.
+- `src/train_racformer_ablation.py`: seed-aware component ablation.
+- `src/train_cnn_baseline.py`, `src/train_cnn_lstm_baseline.py`, and `src/train_scaled_transformer_baseline.py`: comparison baselines.
+- `scripts/prepare_radioml_2016.py`: dataset preparation and split generation.
+- `scripts/run_ablation_three_seeds.ps1`: three-seed ablation runner.
+- `run_unseen_snr_benchmark.py`: interleaved/unseen-SNR evaluation.
+- `scripts/run_repeated_interleaved_resume.ps1`: five-seed benchmark runner.
+- `results/paper_tables/`: CSV tables and row-normalized confusion matrices.
 
-These paths describe the intended package layout; files will be added in stages. Consult the current repository tree to see which materials have actually been published.
+The plot image files and the larger archived per-seed result bundle from the local reproducibility package have **not** yet been added to this GitHub repository. The current tracked file tree is authoritative.
 
 ## Environment
 
-The experiment environment recorded for the project was Windows 11, Python 3.15.2, PyTorch 2.14.1+cu130, CUDA 13.0, cuDNN 9.24.0, and an NVIDIA GeForce RTX 3060 Laptop GPU. The NVIDIA driver version and a complete dependency lockfile remain to be recorded; this environment description alone is not a complete installation specification.
+The experiment environment recorded for the project was Windows 11, Python 3.15.2, PyTorch 2.14.1+cu130, CUDA 13.0, cuDNN 9.24.0, and an NVIDIA GeForce RTX 3060 Laptop GPU. The NVIDIA driver version and a complete dependency lockfile remain to be recorded; the minimal requirements file is not a complete installation specification. Install a CUDA-compatible PyTorch build separately using the official PyTorch selector.
 
 ## Current release status
 
-The GitHub repository is public. The following release tasks remain before journal submission:
+The GitHub repository is public. The following tasks remain before journal submission:
 
-- Add and check the exact source files used for the reported experiments.
+- Audit the published source files against the exact scripts used to generate the reported experiments.
 - Re-run the three-seed ablation and verify the manuscript's ablation table.
-- Verify the archived unseen-SNR outputs and dataset split metadata.
-- Confirm redistribution rights for all result artifacts.
+- Add the figure files and archived unseen-SNR per-seed outputs after validating the artifacts and their redistribution rights.
+- Add the full dependency lockfile and NVIDIA driver version.
 - Select a software license with both authors' approval.
 - Create a versioned release and archive it with Zenodo.
-- Update the manuscript's Data Availability statement with the repository URL and DOI once issued.
+- Update the manuscript's Data Availability statement with the final repository URL and DOI once issued.
 
-No Zenodo DOI has been issued yet. The current GitHub repository URL is https://github.com/masoud687-rgb/RACFormer-AEU.
+No Zenodo DOI has been issued yet. Repository URL: https://github.com/masoud687-rgb/RACFormer-AEU.
 
 ## Citation
 
-A citation file is provided in `CITATION.cff`. Please cite the associated article and the archived software release once the final bibliographic details and DOI are available.
+The `CITATION.cff` file provides provisional software citation metadata. Update it with the final bibliographic details and archive DOI when the versioned release is deposited.
