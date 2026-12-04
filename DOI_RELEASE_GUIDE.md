@@ -14,7 +14,7 @@ Zenodo's current help page documents the repository enablement process: https://
 
 ## Create the archival DOI
 
-1. Confirm that the final release files, figures, and five-seed results archive are part of the GitHub repository or release archive. The draft `.zenodo.json` in this repository pre-fills the title, creators, affiliations, description, keywords, and GitHub related identifier.
+1. Confirm that the final release files, figures, and five-seed results archive are part of the GitHub repository or release archive. The draft `.zenodo.json` in this repository pre-fills the title, creators, affiliations, description, keywords, related GitHub identifier, and provisional development version. Update its version before the final GitHub Release. When both `.zenodo.json` and `CITATION.cff` exist, Zenodo uses `.zenodo.json` metadata for release archiving and ignores CFF; GitHub can still use `CITATION.cff` to display citation suggestions.
 2. Confirm that the software license has been approved by both authors and add the corresponding license file. The draft metadata intentionally does not choose a license.
 3. Update `CITATION.cff` with the stable release version and release date.
 4. Create a GitHub Release (for example, `v1.0.0`) from the final commit.
