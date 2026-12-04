@@ -62,6 +62,19 @@ def main() -> None:
 
         print(f"PASS: {name:20s} parameters={parameter_count:,} logits={tuple(logits.shape)}")
 
+    # The full ablation variant must be functionally identical to the canonical model.
+    base = RACFormer(num_classes=11).eval()
+    full_ablation = RACFormerAblation(num_classes=11, variant="full").eval()
+    full_ablation.load_state_dict(base.state_dict(), strict=True)
+    with torch.no_grad():
+        base_logits, base_snr = base(x)
+        ablation_logits, ablation_snr = full_ablation(x)
+    if not torch.allclose(base_logits, ablation_logits, atol=1e-6, rtol=1e-5):
+        raise AssertionError("Full ablation logits differ from canonical RACFormer.")
+    if not torch.allclose(base_snr, ablation_snr, atol=1e-6, rtol=1e-5):
+        raise AssertionError("Full ablation SNR output differs from canonical RACFormer.")
+    print("PASS: Full ablation is numerically equivalent to canonical RACFormer")
+
     for variant in ["full", "no_transformer", "no_quality_head", "no_fusion_gate", "single_scale"]:
         model = RACFormerAblation(num_classes=11, variant=variant)
         model.train()
