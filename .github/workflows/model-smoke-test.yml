@@ -38,6 +38,7 @@ jobs:
       - name: Run model parameter, shape, and backward smoke tests
         run: |
           python scripts/smoke_test_models.py
+          python scripts/smoke_test_unseen_snr_split.py
       - name: Regenerate manuscript figures
         run: |
           python scripts/generate_figures.py
