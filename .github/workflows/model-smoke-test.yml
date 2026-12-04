@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: model-smoke-test-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -37,6 +41,11 @@ jobs:
       - name: Regenerate manuscript figures
         run: |
           python scripts/generate_figures.py
+      - name: Sync with latest main before committing figures
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git fetch origin main
+          git rebase origin/main
       - name: Commit generated figure files
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: stefanzweifel/git-auto-commit-action@v5
