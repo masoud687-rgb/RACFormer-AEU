@@ -4,7 +4,7 @@ Reproducibility materials accompanying the research manuscript by **Masoud Tavak
 
 ## Research scope
 
-RACFormer combines parallel multi-scale convolutional feature extraction, Transformer-based sequence modeling, a learnable local–global fusion gate, and an auxiliary SNR-estimation objective. CNN, CNN-LSTM, and scaled-input Transformer baselines are used for comparison on RadioML 2016.10a.
+RACFormer combines parallel multi-scale convolutional feature extraction, Transformer-based sequence modeling, a learnable local–global fusion gate, and an auxiliary SNR-estimation objective. CNN, CNN-LSTM, and scaled-input Transformer baselines are compared on RadioML 2016.10a.
 
 ## Dataset
 
@@ -22,11 +22,11 @@ The conventional split allocates 700/150/150 observations per class/SNR cell to 
 
 Training/validation SNRs are -20, -16, -12, -8, -4, 0, 4, 8, 12, and 16 dB. Held-out test SNRs are -18, -14, -10, -6, -2, 2, 6, 10, 14, and 18 dB. The split seed is 2026; training seeds are 7, 21, 42, 77, and 123. The held-out SNR values are excluded from training, validation, checkpoint selection, and hyperparameter selection.
 
-The supplied five-seed result archive was independently inspected. Recalculated means and sample standard deviations are recorded in [RESULTS_REPRODUCIBILITY_AUDIT.md](RESULTS_REPRODUCIBILITY_AUDIT.md). The CNN-LSTM outperforms RACFormer in each of the five paired runs; the exact two-sided Wilcoxon test gives p=0.0625 for both accuracy and macro-F1.
+The supplied five-seed result archive was independently inspected. Recalculated means and sample standard deviations are recorded in [RESULTS_REPRODUCIBILITY_AUDIT.md](RESULTS_REPRODUCIBILITY_AUDIT.md). CNN-LSTM outperforms RACFormer in each of the five paired runs; the exact two-sided Wilcoxon test gives p=0.0625 for both accuracy and macro-F1.
 
 ### Ablation
 
-The ablation variants are full RACFormer, no Transformer, no quality head, no fusion gate, and single-scale convolution. Ablation uses training/validation data only. Values reported in the manuscript are listed in `results/paper_tables/Ablation_Reported_Manuscript_Values.csv`, explicitly marked as pending independent three-seed rerun and verification. Do not describe those results as independently reproduced yet.
+The ablation variants are full RACFormer, no Transformer, no quality head, no fusion gate, and single-scale convolution. Ablation uses training/validation data only. Values reported in the manuscript are listed in [Ablation_Reported_Manuscript_Values.csv](results/paper_tables/Ablation_Reported_Manuscript_Values.csv), explicitly marked as pending independent three-seed rerun and verification. Do not describe those values as independently reproduced yet.
 
 ## Repository contents
 
@@ -35,34 +35,36 @@ The ablation variants are full RACFormer, no Transformer, no quality head, no fu
 - `src/train_racformer_ablation.py`: component ablation.
 - `src/train_cnn_baseline.py`, `src/train_cnn_lstm_baseline.py`, and `src/train_scaled_transformer_baseline.py`: comparison baselines.
 - `scripts/prepare_radioml_2016.py`: dataset preparation.
-- `scripts/smoke_test_models.py`: parameter-count, output-shape, and backward-pass checks.\n- `scripts/generate_figures.py`: regenerates the paper figures from the tracked CSV tables.
+- `scripts/smoke_test_models.py`: parameter-count, output-shape, and backward-pass checks for the four main models and five ablation variants.
+- `scripts/smoke_test_unseen_snr_split.py`: synthetic test for train/validation/test SNR separation.
+- `scripts/generate_figures.py`: regenerates manuscript figures from the tracked CSV tables.
 - `scripts/run_ablation_three_seeds.ps1`: three-seed ablation runner.
 - `run_unseen_snr_benchmark.py`: unseen-SNR evaluation runner.
 - `scripts/run_repeated_interleaved_resume.ps1`: five-seed benchmark runner.
-- `results/paper_tables/`: paper tables and confusion matrices.\n- `.github/workflows/model-smoke-test.yml`: compile, smoke-test, and figure-generation CI.
-- `RESULTS_REPRODUCIBILITY_AUDIT.md`: archive and dataset audit.
+- `results/paper_tables/`: paper tables and confusion matrices.
+- `results/figures/`: three generated and tracked manuscript figures.
+- `RESULTS_REPRODUCIBILITY_AUDIT.md`: audit of the supplied five-seed archive and prepared dataset.
+- `.github/workflows/model-smoke-test.yml`: compile, model/split smoke tests, and figure-generation CI.
 
-The CI workflow also publishes regenerated figures as a downloadable workflow artifact. The companion reproducibility ZIP contains the three manuscript figures and the larger 97-file five-seed results archive. These larger binary artifacts have not yet been added to the GitHub file tree; use the companion ZIP or a versioned archive until they are deposited in Zenodo.
+The larger 97-file per-seed unseen-SNR archive is included in the companion reproducibility ZIP and is intended for permanent archival with the first Zenodo release. It is not yet tracked in GitHub because of its size; aggregate results and paper tables are tracked here.
 
 ## Environment
 
-The recorded training environment was Windows 11, Python 3.15.2, PyTorch 2.14.1+cu130, CUDA 13.0, cuDNN 9.24.0, and an NVIDIA GeForce RTX 3060 Laptop GPU. The NVIDIA driver version and a complete dependency lockfile remain to be recorded. The minimal requirements file is not a complete environment lock; install a CUDA-compatible PyTorch build separately using the official PyTorch selector.
+The recorded training environment was Windows 11, Python 3.15.2, PyTorch 2.14.1+cu130, CUDA 13.0, cuDNN 9.24.0, and an NVIDIA GeForce RTX 3060 Laptop GPU. The NVIDIA driver version and a complete dependency lockfile remain to be recorded. The minimal requirements file is not a complete environment lock.
 
-## Release status
+## Verification status
 
-The public GitHub repository is https://github.com/masoud687-rgb/RACFormer-AEU.
+- GitHub Actions passed Python compilation, model forward/backward tests, all five ablation-variant smoke tests, synthetic unseen-SNR split checks, figure generation, and publication of the three PNG figures.
+- The five-seed unseen-SNR archive and prepared NPZ have been audited; the exact regenerated unseen-SNR split indices match the archived indices.
+- The independent three-seed ablation training run remains pending.
+- Exact source-to-experiment provenance, a complete environment lock, and redistribution permissions remain to be finalized.
 
-Before journal submission:
-- Audit each published source file against the exact experiment implementation used for the manuscript.
-- Complete and verify the three-seed ablation rerun.
-- Publish the figures and raw per-seed unseen-SNR archive with redistribution rights confirmed.
-- Record the complete software environment and NVIDIA driver version.
-- Select a software license with both authors' approval.
-- Create a versioned release and archive it with Zenodo.
-- Add the final repository URL and DOI to the manuscript Data Availability statement.
+The public repository is https://github.com/masoud687-rgb/RACFormer-AEU.
 
-No Zenodo DOI has been issued yet. The repository is public, but the reproducibility release and submission package remain in progress.
+## DOI and release
+
+No Zenodo DOI has been issued yet. See [DOI_RELEASE_GUIDE.md](DOI_RELEASE_GUIDE.md) for the archival release procedure. The repository should not be cited as a finalized archival release until the remaining checks are complete.
 
 ## Citation
 
-`CITATION.cff` provides provisional software citation metadata. Update version and release date when the first stable, versioned release is deposited.
+`CITATION.cff` provides provisional development-version metadata. Update the version and release date after the first stable, versioned release is deposited.
