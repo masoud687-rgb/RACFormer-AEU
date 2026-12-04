@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, cite the accompanying article and versioned release."
-title: "RACFormer: Multi-Scale Fusion and Unseen-SNR Evaluation for Automatic Modulation Classification"
+title: "RACFormer for Modulation Classification: Multi-Scale Fusion, Ablation, and Unseen-SNR Evaluation"
 type: software
 authors:
   - family-names: Tavakkoli
@@ -8,4 +8,4 @@ authors:
   - family-names: Shiri
     given-names: Nabiollah
 version: 0.2.0
-date-released: 2026-12-03
+date-released: 2026-12-04
